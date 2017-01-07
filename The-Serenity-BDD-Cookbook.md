@@ -1,0 +1,1 @@
+This section contains a number of short articles on Serenity BDD.
