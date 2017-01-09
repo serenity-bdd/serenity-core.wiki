@@ -19,7 +19,20 @@ So to run only the tests for the Cheetahs scrum, you could run the following:
 $mvn clean verify -Dtags="scrum:cheetahs"
 ```
 
-This will produce a test report with only the tests related to the Cheetahs scrum team. However, it will still produce a requirements report that contains _all_ of the requirements for the whole project.
+You will also need to configure the serenity-maven-plugin to use the tags you provide at the command line:
+
+```
+<plugin>
+    <groupId>net.serenity-bdd.maven.plugins</groupId>
+    <artifactId>serenity-maven-plugin</artifactId>
+    <version>${serenity.maven.version}</version>
+    <configuration>
+        <tags>${tags}</tags>
+    </configuration>
+    ...
+```
+
+When you run the tests with this configuration, you will get a test report with only the tests related to the Cheetahs scrum team. However, it will still produce a requirements report that contains all of the requirements for the whole project.
 
 ![](https://i2.wp.com/johnfergusonsmart.com/wp-content/uploads/2017/01/full-requirements-report.png?w=1532 "A full requirements report")
 
